@@ -22,13 +22,12 @@ jobs:
 
       # 2. Security scan - the job STOPS here if HIGH/CRITICAL problems are found
       - name: Scan the image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: niazi0007/portfolio:scan
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: "1"
-          format: table
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+            --exit-code 1 --timeout 15m \
+            niazi0007/portfolio:scan
 
       # 3. Only a clean image reaches Docker Hub
       - name: Log in to Docker Hub
