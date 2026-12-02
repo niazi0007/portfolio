@@ -8,6 +8,8 @@ RUN npm run build
 
 # ---------- Stage 2: small image that only runs it ----------
 FROM node:22-alpine
+# Install the latest Alpine security patches (e.g. OpenSSL)
+RUN apk upgrade --no-cache
 # Remove npm/npx: not needed to run the site, and they carry known vulnerabilities
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 WORKDIR /app
